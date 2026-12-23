@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — STIKes Banua Sehat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="./tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-screen flex">
+
+    <!-- Persistent Admin Sidebar -->
+    <aside class="w-64 shrink-0 min-h-screen bg-light-primary text-light-on-primary flex flex-col justify-between">
+      <div class="flex flex-col gap-6 p-6">
+        <div class="flex items-center gap-3 pb-4 border-b border-light-primary-container">
+          <div class="w-9 h-9 rounded bg-accent text-on-accent flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">health_and_safety</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-primary leading-tight">STIKes Banua Sehat</span>
+            <span class="font-label text-label-sm text-light-on-primary-container">Panel Administrasi</span>
+          </div>
+        </div>
+
+        <nav aria-label="Menu Admin" class="flex flex-col gap-1.5">
+          <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-light-primary-container text-light-on-primary border-l-4 border-accent font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">local_hospital</span>
+            <span>Lahan Praktik</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">newspaper</span>
+            <span>Berita &amp; Pengumuman</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+            <span>Program Studi</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded text-light-on-primary-container hover:bg-light-primary-container hover:text-light-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">settings</span>
+            <span>Pengaturan</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-6 border-t border-light-primary-container flex flex-col gap-3">
+        <div class="flex flex-col gap-0.5">
+          <span class="font-label text-label-lg text-light-on-primary">Dr. Ns. Ratna Sari, M.Kep.</span>
+          <span class="font-label text-label-md text-light-on-primary-container">Admin Akademik</span>
+        </div>
+        <a href="#" class="inline-flex items-center gap-2 font-label text-label-md text-accent hover:underline">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+          <span>Keluar dari Sesi</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="h-20 px-8 bg-light-surface-container-lowest border-b border-light-outline-variant flex items-center justify-between gap-4">
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-md text-light-on-surface">Dashboard Admin</h1>
+          <span class="font-body text-body-md text-light-on-surface-variant">Ringkasan operasional portal dan penempatan praktik klinik</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <span class="font-label text-label-md text-light-on-surface-variant tabular-nums">22 Desember 2026</span>
+          <a
+            href="#"
+            data-component-id="button-with-icon"
+            data-component-type="button"
+            data-component-variant="with-icon"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Tambah Lahan Praktik</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="p-8 flex flex-col gap-8">
+        <!-- KPI Summary Cards -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <article class="p-6 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant">Total Lahan Praktik</span>
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">local_hospital</span>
+            </div>
+            <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">28</span>
+            <span class="font-label text-label-md text-success">26 Kemitraan Aktif</span>
+          </article>
+
+          <article class="p-6 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant">Total Kuota Mahasiswa</span>
+              <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">groups</span>
+            </div>
+            <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">159</span>
+            <span class="font-label text-label-md text-light-on-surface-variant">Gelombang II TA 2026/2027</span>
+          </article>
+
+          <article class="p-6 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant">Berita Dipublikasikan</span>
+              <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">article</span>
+            </div>
+            <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">24</span>
+            <span class="font-label text-label-md text-light-secondary">4 Berita Bulan Ini</span>
+          </article>
+
+          <article class="p-6 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant">Pengumuman Aktif</span>
+              <span class="material-symbols-outlined text-title-lg text-light-secondary" aria-hidden="true">campaign</span>
+            </div>
+            <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">6</span>
+            <span class="font-label text-label-md text-warning">2 Mendekati Batas</span>
+          </article>
+        </section>
+
+        <!-- Main Grid: Recent Clinical Sites + Activity Feed -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-8 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-light-on-surface">Ringkasan Lahan Praktik Klinik</h2>
+              <a href="#" class="font-label text-label-lg text-light-primary hover:text-light-secondary">Kelola Semua Lahan</a>
+            </div>
+
+            <div
+              data-component-id="table-standard"
+              data-component-type="table"
+              data-component-variant="standard"
+              class="w-full overflow-x-auto rounded-md bg-light-surface-container-lowest border border-light-outline-variant"
+            >
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                  <tr>
+                    <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label"><span data-design-text-token="label-md" class="text-label-md">Kode</span></th>
+                    <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label"><span data-design-text-token="label-md" class="text-label-md">Nama Instansi</span></th>
+                    <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label"><span data-design-text-token="label-md" class="text-label-md">Program Studi</span></th>
+                    <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label text-right"><span data-design-text-token="label-md" class="text-label-md">Kuota</span></th>
+                    <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label"><span data-design-text-token="label-md" class="text-label-md">Status</span></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-outline-variant">
+                  <tr class="hover:bg-light-surface-container-low">
+                    <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface-variant">LPK-01</td>
+                    <td class="px-4 py-3.5 font-body text-body-md font-medium text-light-on-surface">RSUD Ulin Banjarmasin</td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant">Keperawatan, Ners, Kebidanan</td>
+                    <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface text-right tabular-nums">45</td>
+                    <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">Aktif</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low">
+                    <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface-variant">LPK-02</td>
+                    <td class="px-4 py-3.5 font-body text-body-md font-medium text-light-on-surface">RSUD Dr. H. Moch. Ansari Saleh</td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant">Keperawatan, Ners, Farmasi</td>
+                    <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface text-right tabular-nums">36</td>
+                    <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">Aktif</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low">
+                    <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface-variant">LPK-03</td>
+                    <td class="px-4 py-3.5 font-body text-body-md font-medium text-light-on-surface">RSUD Ratu Zalecha Martapura</td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant">Kebidanan, Keperawatan</td>
+                    <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface text-right tabular-nums">28</td>
+                    <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">Aktif</span></td>
+                  </tr>
+                  <tr class="hover:bg-light-surface-container-low">
+                    <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface-variant">LPK-04</td>
+                    <td class="px-4 py-3.5 font-body text-body-md font-medium text-light-on-surface">Puskesmas Sungai Jingah</td>
+                    <td class="px-4 py-3.5 font-body text-body-md text-light-on-surface-variant">Kebidanan, Keperawatan</td>
+                    <td class="px-4 py-3.5 font-mono text-mono-sm text-light-on-surface text-right tabular-nums">18</td>
+                    <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm">Kuota Terbatas</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Pembaruan Terbaru -->
+          <div class="lg:col-span-4 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-sm text-light-on-surface">Aktivitas Terkini</h2>
+            <div class="p-5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col divide-y divide-light-outline-variant">
+              <div class="py-3 first:pt-0 last:pb-0 flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-secondary">22 Des 2026 · 09:40</span>
+                <span class="font-body text-body-md text-light-on-surface">Kuota stase Profesi Ners di RSUD Ulin diperbarui menjadi 45 mahasiswa.</span>
+              </div>
+              <div class="py-3 first:pt-0 last:pb-0 flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-secondary">21 Des 2026 · 14:15</span>
+                <span class="font-body text-body-md text-light-on-surface">Pengumuman Jadwal Pembekalan Praktik Klinik Gelombang II diterbitkan.</span>
+              </div>
+              <div class="py-3 first:pt-0 last:pb-0 flex flex-col gap-1">
+                <span class="font-label text-label-md text-light-secondary">18 Des 2026 · 16:05</span>
+                <span class="font-body text-body-md text-light-on-surface">Berita Wisuda Angkatan XII dipublikasikan oleh Humas.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+  </div>
+</body>
+</html>

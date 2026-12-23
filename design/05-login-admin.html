@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin — Portal STIKes Banua Sehat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="./tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-screen flex flex-col justify-center items-center p-8">
+    <div class="w-full max-w-md flex flex-col gap-6">
+
+      <!-- Brand Header -->
+      <div class="flex flex-col items-center text-center gap-3">
+        <div class="w-14 h-14 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">health_and_safety</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-md text-light-primary">Portal Admin STIKes Banua Sehat</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            Masuk dengan akun staf akademik untuk mengelola berita, pengumuman, dan lahan praktik klinik.
+          </p>
+        </div>
+      </div>
+
+      <!-- Auth Card -->
+      <main class="p-8 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm flex flex-col gap-6">
+        <form class="flex flex-col gap-5" onsubmit="return false;">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5 w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Email Institusi</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-title-lg text-light-on-surface-variant absolute left-3 pointer-events-none">mail</span>
+              <input
+                type="email"
+                placeholder="admin@stikesbanuasehat.ac.id"
+                inputmode="email"
+                required
+                class="w-full pl-10 pr-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-accent focus:outline-none"
+              >
+            </div>
+          </label>
+
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5 w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Kata Sandi</span>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-title-lg text-light-on-surface-variant absolute left-3 pointer-events-none">lock</span>
+              <input
+                id="passwordInput"
+                type="password"
+                placeholder="Masukkan kata sandi"
+                autocomplete="current-password"
+                required
+                class="w-full pl-10 pr-10 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-accent focus:outline-none"
+              >
+              <button
+                type="button"
+                onclick="togglePass()"
+                aria-label="Tampilkan atau sembunyikan kata sandi"
+                class="absolute right-3 text-light-on-surface-variant hover:text-light-primary"
+              >
+                <span id="passIcon" class="material-symbols-outlined text-title-lg" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <div class="flex items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" class="rounded border-light-outline-variant text-light-primary focus:ring-accent">
+              <span class="font-body text-body-md text-light-on-surface-variant">Ingat sesi saya</span>
+            </label>
+            <a href="#" class="font-label text-label-md text-light-secondary hover:underline">Lupa kata sandi?</a>
+          </div>
+
+          <button
+            type="submit"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-colors duration-state-change"
+          >
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Masuk ke Dashboard</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+          </button>
+        </form>
+      </main>
+
+      <div class="flex items-center justify-center">
+        <a href="#" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:text-light-secondary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span>Kembali ke Beranda Portal</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function togglePass() {
+      const inp = document.getElementById('passwordInput');
+      const icon = document.getElementById('passIcon');
+      if (inp.type === 'password') {
+        inp.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        inp.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+  </script>
+</body>
+</html>

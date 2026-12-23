@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input Field — STIKes Banua Sehat — Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body p-8 max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-2">Input Field</h1>
+    <p class="text-body-md text-light-on-surface-variant">
+      Kolom masukan teks, pencarian lahan praktik, serta formulir login dan pengelolaan data admin.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">text</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-6">
+      Masukan teks standar dengan label jelas dan keterangan bantuan di bawah kolom.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- COMPONENT: input-field-text -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Nama Lahan Praktik</span>
+        <input
+          type="text"
+          placeholder="Contoh: RSUD Dr. H. Moch. Ansari Saleh"
+          aria-describedby="input-field-text-1-hint"
+          class="w-full px-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-accent focus:outline-none transition-colors duration-state-change"
+        >
+        <span id="input-field-text-1-hint" data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Gunakan nama resmi instansi kesehatan mitra</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">with-icon</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-6">
+      Masukan dengan ikon pembuka untuk pencarian cepat, email admin, atau kata sandi.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- COMPONENT: input-field-icon -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5 w-full">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Email Institusi</span>
+        <div class="relative flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined text-title-lg text-light-on-surface-variant absolute left-3 pointer-events-none">mail</span>
+          <input
+            type="email"
+            placeholder="admin@stikesbanuasehat.ac.id"
+            inputmode="email"
+            class="w-full pl-10 pr-3.5 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-accent focus:outline-none transition-colors duration-state-change"
+          >
+        </div>
+        <span data-design-text-token="label-md" class="font-body text-label-md text-light-on-surface-variant">Gunakan akun resmi staf akademik</span>
+      </label>
+    </div>
+  </section>
+
+</body>
+</html>

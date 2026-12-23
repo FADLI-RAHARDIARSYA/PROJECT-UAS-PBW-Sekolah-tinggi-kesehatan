@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card — STIKes Banua Sehat — Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body p-8 max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-2">Card</h1>
+    <p class="text-body-md text-light-on-surface-variant">
+      Wadah modular untuk menampilkan kartu program studi, berita kampus, fasilitas, dan ringkasan lahan praktik klinik.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">elevated</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-6">
+      Kartu standar dengan permukaan putih bersih dan garis tepi tipis untuk informasi statis atau statistik ringkas.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- COMPONENT: card-elevated -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="flex flex-col gap-4 p-6 rounded-md bg-light-surface-container-lowest border border-light-outline-variant shadow-sm"
+      >
+        <header class="flex flex-col gap-1">
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Laboratorium Keperawatan Terpadu</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Gedung Akademik Lantai 2</p>
+        </header>
+        <div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Dilengkapi manekin simulasi klinis berstandar nasional untuk praktik keperawatan medikal bedah dan gawat darurat.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">action</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-6">
+      Kartu dengan baris tombol aksi di bagian bawah, cocok untuk daftar lahan praktik klinik yang membutuhkan tombol detail langsung.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- COMPONENT: card-action -->
+      <article
+        data-component-id="card-action"
+        data-component-type="card"
+        data-component-variant="action"
+        class="flex flex-col justify-between gap-4 p-6 rounded-md bg-light-surface-container-lowest border border-light-outline-variant"
+      >
+        <div class="flex flex-col gap-3">
+          <header class="flex flex-col gap-1">
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">RSUD Ulin Banjarmasin</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Rumah Sakit Pendidikan Tipe A</p>
+          </header>
+          <div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Lahan praktik utama untuk Prodi S1 Keperawatan, Profesi Ners, dan D3 Kebidanan dengan kuota 45 mahasiswa per gelombang.
+            </p>
+          </div>
+        </div>
+        <footer class="pt-3 border-t border-light-outline-variant flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Kuota: 45 Mahasiswa</span>
+          <a href="#" class="font-label text-label-lg text-light-primary hover:text-light-secondary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Lihat Detail Lahan</span>
+          </a>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">interactive</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-6">
+      Kartu yang seluruh permukaannya dapat diklik untuk navigasi ke halaman detail berita atau detail program studi.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- COMPONENT: card-interactive -->
+      <a
+        href="#"
+        data-component-id="card-interactive"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="group flex flex-col gap-3 p-6 rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change"
+      >
+        <header class="flex flex-col gap-1">
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">Wisuda Angkatan XII STIKes Banua Sehat</h3>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">18 Desember 2026</p>
+        </header>
+        <div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Sebanyak 312 lulusan dari empat program studi resmi dikukuhkan dalam rapat senat terbuka di Auditorium Utama.
+          </p>
+        </div>
+      </a>
+
+      <!-- COMPONENT: card-interactive-2 -->
+      <div
+        role="button"
+        tabindex="0"
+        data-component-id="card-interactive-2"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="flex flex-col gap-3 p-6 rounded-md bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change cursor-pointer"
+      >
+        <header class="flex flex-col gap-1">
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">S1 Ilmu Keperawatan</h3>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Akreditasi Unggul</p>
+        </header>
+        <div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Membentuk perawat profesional dengan kompetensi klinis kuat dan pendekatan keperawatan komunitas.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

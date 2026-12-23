@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table — STIKes Banua Sehat — Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body p-8 max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-2">Table</h1>
+    <p class="text-body-md text-light-on-surface-variant">
+      Tabel data terstruktur untuk menampilkan daftar lahan praktik klinik, kuota mahasiswa, dan pengelolaan data pada dashboard admin.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">standard</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-6">
+      Tabel baca-saja untuk ringkasan data pada dashboard atau rincian jadwal praktik.
+    </p>
+    <!-- COMPONENT: table-standard -->
+    <div
+      data-component-id="table-standard"
+      data-component-type="table"
+      data-component-variant="standard"
+      class="w-full overflow-x-auto rounded-md bg-light-surface-container-lowest border border-light-outline-variant"
+    >
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+          <tr>
+            <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label">
+              <span data-design-text-token="label-md" class="text-label-md">Nama Lahan Praktik</span>
+            </th>
+            <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label">
+              <span data-design-text-token="label-md" class="text-label-md">Program Studi</span>
+            </th>
+            <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label text-right">
+              <span data-design-text-token="label-md" class="text-label-md">Kuota</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-light-outline-variant">
+          <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <td class="px-4 py-3.5 text-light-on-surface font-body">
+              <span data-design-text-token="body-md" class="text-body-md font-medium">RSUD Ulin Banjarmasin</span>
+            </td>
+            <td class="px-4 py-3.5 text-light-on-surface-variant font-body">
+              <span data-design-text-token="body-md" class="text-body-md">S1 Keperawatan</span>
+            </td>
+            <td class="px-4 py-3.5 text-light-on-surface font-mono text-right tabular-nums">
+              <span data-design-text-token="mono-sm" class="text-mono-sm">45</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">interactive</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-6">
+      Tabel operasional admin dengan kolom dapat diurutkan dan tombol aksi per baris.
+    </p>
+    <!-- COMPONENT: table-interactive -->
+    <div
+      data-component-id="table-interactive"
+      data-component-type="table"
+      data-component-variant="interactive"
+      class="w-full overflow-x-auto rounded-md bg-light-surface-container-lowest border border-light-outline-variant"
+    >
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+          <tr>
+            <th scope="col" aria-sort="none" class="px-4 py-3 text-light-on-surface-variant font-label">
+              <span data-design-text-token="label-md" class="text-label-md">Instansi Mitra</span>
+            </th>
+            <th scope="col" aria-sort="ascending" class="px-4 py-3 text-light-primary font-label">
+              <span data-design-text-token="label-md" class="text-label-md">Kategori</span>
+            </th>
+            <th scope="col" class="px-4 py-3 text-light-on-surface-variant font-label text-right">
+              <span data-design-text-token="label-md" class="text-label-md">Aksi</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-light-outline-variant">
+          <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <td class="px-4 py-3.5 text-light-on-surface font-body">
+              <span data-design-text-token="body-md" class="text-body-md font-medium">Puskesmas Sungai Jingah</span>
+            </td>
+            <td class="px-4 py-3.5 text-light-on-surface-variant font-body">
+              <span data-design-text-token="body-md" class="text-body-md">Puskesmas</span>
+            </td>
+            <td class="px-4 py-3.5 text-right">
+              <button type="button" class="font-label text-label-md text-light-secondary hover:underline">
+                <span data-design-text-token="label-md">Ubah</span>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">selectable</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-6">
+      Tabel dengan kotak centang baris untuk aksi massal bila diperlukan.
+    </p>
+    <!-- COMPONENT: table-selectable -->
+    <div
+      data-component-id="table-selectable"
+      data-component-type="table"
+      data-component-variant="selectable"
+      class="w-full overflow-x-auto rounded-md bg-light-surface-container-lowest border border-light-outline-variant"
+    >
+      <table class="w-full text-left border-collapse">
+        <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+          <tr>
+            <th scope="col" class="w-10 px-4 py-3">
+              <input type="checkbox" aria-label="Pilih semua" class="rounded border-light-outline-variant text-light-primary focus:ring-accent">
+            </th>
+            <th scope="col" aria-sort="none" class="px-4 py-3 text-light-on-surface-variant font-label">
+              <span data-design-text-token="label-md" class="text-label-md">Kode Lahan</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-light-outline-variant">
+          <tr aria-selected="true" class="bg-light-surface-variant">
+            <td class="px-4 py-3.5">
+              <input type="checkbox" checked aria-label="Pilih baris" class="rounded border-light-outline-variant text-light-primary focus:ring-accent">
+            </td>
+            <td class="px-4 py-3.5 font-mono text-light-on-surface">
+              <span data-design-text-token="mono-sm" class="text-mono-sm">LPK-2026-01</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</body>
+</html>

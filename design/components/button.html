@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button — STIKes Banua Sehat — Design System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body p-8 max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-2">Button</h1>
+    <p class="text-body-md text-light-on-surface-variant">
+      Komponen tombol aksi utama, sekunder, tombol ikon, dan tombol dengan ikon untuk navigasi portal maupun pengelolaan data di dashboard admin STIKes Banua Sehat.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">primary</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-6">
+      Digunakan untuk aksi paling utama pada halaman seperti menyimpan data lahan praktik, masuk ke dashboard, atau melihat daftar lengkap.
+    </p>
+    <div class="flex flex-wrap items-center gap-6">
+      <div class="flex flex-col items-center gap-2">
+        <span class="font-label text-label-md text-light-on-surface-variant">Default</span>
+        <!-- COMPONENT: button-primary -->
+        <button
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change"
+        >
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Simpan Data Lahan</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center gap-2">
+        <span class="font-label text-label-md text-light-on-surface-variant">Secondary</span>
+        <!-- COMPONENT: button-secondary -->
+        <button
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          type="button"
+          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change"
+        >
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Lihat Detail</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center gap-2">
+        <span class="font-label text-label-md text-light-on-surface-variant">Disabled</span>
+        <!-- COMPONENT: button-primary-disabled -->
+        <button
+          data-component-id="button-primary-disabled"
+          data-component-type="button"
+          data-component-variant="primary"
+          type="button"
+          disabled
+          class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-surface-container-high text-light-on-surface-variant font-label opacity-60 cursor-not-allowed"
+        >
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Simpan Data Lahan</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">icon</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-6">
+      Tombol ringkas hanya ikon untuk aksi baris tabel, menutup panel, atau kontrol navigasi sekunder.
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: button-icon -->
+      <button
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        type="button"
+        aria-label="Tutup dialog"
+        class="inline-flex items-center justify-center w-10 h-10 rounded text-light-on-surface-variant bg-light-surface-container-lowest border border-light-outline-variant hover:bg-light-surface-container-low hover:text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">with-icon</h2>
+    <p class="text-body-md text-light-on-surface-variant mb-6">
+      Tombol aksi dengan ikon pembuka untuk memperjelas tindakan seperti menambah lahan praktik atau mengunduh panduan.
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: button-with-icon -->
+      <button
+        data-component-id="button-with-icon"
+        data-component-type="button"
+        data-component-variant="with-icon"
+        type="button"
+        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary transition-colors duration-state-change ease-state-change"
+      >
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Tambah Lahan Praktik</span>
+      </button>
+    </div>
+  </section>
+
+</body>
+</html>

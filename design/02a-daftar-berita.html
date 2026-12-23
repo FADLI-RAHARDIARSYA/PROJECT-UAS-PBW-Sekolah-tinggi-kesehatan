@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Berita — Portal Resmi STIKes Banua Sehat</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="./tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navbar (Identical Shell) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-8 h-20 flex items-center justify-between gap-8">
+        <a href="#" class="flex items-center gap-3 shrink-0">
+          <div class="w-10 h-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">health_and_safety</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-primary leading-tight">STIKes Banua Sehat</span>
+            <span class="font-label text-label-md text-light-on-surface-variant">Sekolah Tinggi Ilmu Kesehatan</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="hidden md:flex items-center gap-7">
+          <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Beranda</a>
+          <a href="#" class="font-label text-label-lg text-light-primary border-b-2 border-accent py-1">Berita</a>
+          <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Program Studi</a>
+          <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Lahan Praktik</a>
+          <a href="#" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Fasilitas</a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <a
+            href="#"
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label hover:bg-light-surface-container-low transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Portal Admin</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Page Header -->
+      <section class="bg-light-surface-container-lowest border-b border-light-outline-variant py-12">
+        <div class="max-w-7xl mx-auto px-8 flex flex-col gap-4">
+          <nav aria-label="Breadcrumb" class="flex items-center gap-2 font-label text-label-md text-light-on-surface-variant">
+            <a href="#" class="hover:text-light-primary">Beranda</a>
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
+            <span class="text-light-primary">Berita &amp; Kegiatan</span>
+          </nav>
+          <div class="flex flex-wrap items-end justify-between gap-6">
+            <div class="flex flex-col gap-2 max-w-2xl">
+              <h1 class="font-headline text-headline-lg text-light-on-surface">Berita &amp; Liputan Kampus</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant">
+                Dokumentasi kegiatan akademik, praktik klinik, penelitian dosen, serta prestasi mahasiswa STIKes Banua Sehat.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="relative flex items-center w-72">
+                <span aria-hidden="true" class="material-symbols-outlined text-title-lg text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+                <input
+                  type="search"
+                  placeholder="Cari berita kampus..."
+                  aria-label="Cari berita kampus"
+                  class="w-full pl-10 pr-4 py-2.5 rounded bg-light-surface-container-lowest border border-light-outline-variant text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-2 focus:ring-accent focus:outline-none"
+                >
+              </label>
+            </div>
+          </div>
+
+          <!-- Category Filter Chips -->
+          <div class="flex flex-wrap items-center gap-2 pt-2">
+            <button type="button" class="px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Semua</button>
+            <button type="button" class="px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary font-label text-label-md">Akademik</button>
+            <button type="button" class="px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary font-label text-label-md">Klinik &amp; Kemitraan</button>
+            <button type="button" class="px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary font-label text-label-md">Kemahasiswaan</button>
+            <button type="button" class="px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary font-label text-label-md">Penelitian</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Headline + Grid -->
+      <section class="py-12">
+        <div class="max-w-7xl mx-auto px-8 flex flex-col gap-10">
+          <!-- Featured Story -->
+          <a href="#" class="group grid grid-cols-1 lg:grid-cols-12 rounded-md overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-secondary transition-colors duration-state-change">
+            <div class="lg:col-span-6">
+              <img src="./images/berita_wisuda.jpg" alt="Wisuda Angkatan XII STIKes Banua Sehat" class="w-full h-80 object-cover">
+            </div>
+            <div class="lg:col-span-6 p-8 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="px-3 py-1 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">Berita Utama</span>
+                  <span class="font-label text-label-md text-light-on-surface-variant tabular-nums">18 Desember 2026</span>
+                </div>
+                <h2 class="font-headline text-headline-md text-light-on-surface group-hover:text-light-primary text-balance">
+                  Wisuda Angkatan XII STIKes Banua Sehat Kukuhkan 312 Tenaga Kesehatan Profesional
+                </h2>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Rapat senat terbuka yang dihadiri Kepala LLDIKTI Wilayah XI dan jajaran direksi rumah sakit mitra resmi mengukuhkan lulusan terbaik dari empat program studi.
+                </p>
+              </div>
+              <span class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary">
+                <span>Baca Selengkapnya</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </span>
+            </div>
+          </a>
+
+          <!-- News Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <a
+              href="#"
+              data-component-id="card-interactive"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="group flex flex-col rounded-md overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-secondary transition-colors duration-state-change h-full"
+            >
+              <img src="./images/berita_seminar.jpg" alt="Simposium Kegawatdaruratan Maternal" class="w-full h-48 object-cover">
+              <div class="p-6 flex flex-col gap-3 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">Klinik</span>
+                  <span class="font-label text-label-md text-light-on-surface-variant tabular-nums">12 Des 2026</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">
+                  Simposium Nasional Kegawatdaruratan Maternal &amp; Neonatal
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Pelatihan terpadu bersama praktisi obgyn dan pembimbing klinik rumah sakit rujukan.
+                </p>
+              </div>
+            </a>
+
+            <a
+              href="#"
+              data-component-id="card-interactive"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="group flex flex-col rounded-md overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-secondary transition-colors duration-state-change h-full"
+            >
+              <img src="./images/lahan_rsud.jpg" alt="Penandatanganan MoU RSUD Ulin" class="w-full h-48 object-cover">
+              <div class="p-6 flex flex-col gap-3 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">Kemitraan</span>
+                  <span class="font-label text-label-md text-light-on-surface-variant tabular-nums">08 Des 2026</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">
+                  Perpanjangan Kerja Sama Lahan Praktik Klinik RSUD Ulin Banjarmasin
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Penambahan kuota stase gawat darurat dan ruang intensif untuk mahasiswa Profesi Ners.
+                </p>
+              </div>
+            </a>
+
+            <a
+              href="#"
+              data-component-id="card-interactive"
+              data-component-type="card"
+              data-component-variant="interactive"
+              class="group flex flex-col rounded-md overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-secondary transition-colors duration-state-change h-full"
+            >
+              <img src="./images/fasilitas_lab.jpg" alt="Audit Mutu Laboratorium OSCE" class="w-full h-48 object-cover">
+              <div class="p-6 flex flex-col gap-3 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">Akademik</span>
+                  <span class="font-label text-label-md text-light-on-surface-variant tabular-nums">03 Des 2026</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface group-hover:text-light-primary">
+                  Laboratorium OSCE STIKes Banua Sehat Raih Verifikasi Standar Nasional
+                </h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                  Pembaruan 12 bilik uji kompetensi dengan manekin simulasi pasien kritis generasi terbaru.
+                </p>
+              </div>
+            </a>
+          </div>
+
+          <!-- Pagination -->
+          <div class="flex items-center justify-between pt-4 border-t border-light-outline-variant">
+            <span class="font-body text-body-md text-light-on-surface-variant tabular-nums">Menampilkan 1–4 dari 24 berita</span>
+            <div class="flex items-center gap-2">
+              <button type="button" disabled class="px-3.5 py-2 rounded border border-light-outline-variant text-light-on-surface-variant opacity-50 font-label text-label-md">Sebelumnya</button>
+              <button type="button" class="px-3.5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md tabular-nums">1</button>
+              <button type="button" class="px-3.5 py-2 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md tabular-nums">2</button>
+              <button type="button" class="px-3.5 py-2 rounded border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md tabular-nums">3</button>
+              <button type="button" class="px-3.5 py-2 rounded border border-light-outline-variant text-light-primary hover:bg-light-surface-container-low font-label text-label-md">Berikutnya</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (Identical Shell) -->
+    <footer class="bg-light-primary text-light-on-primary">
+      <div class="max-w-7xl mx-auto px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-headline-sm text-accent" aria-hidden="true">health_and_safety</span>
+            <span class="font-headline text-title-lg">STIKes Banua Sehat</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-primary-container">
+            Jl. Ahmad Yani Km. 14, Gambut, Kabupaten Banjar, Kalimantan Selatan 70652
+          </p>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <h3 class="font-title text-title-md text-light-on-primary">Program Studi</h3>
+          <ul class="flex flex-col gap-1.5 font-body text-body-md text-light-on-primary-container">
+            <li><a href="#" class="hover:text-light-on-primary">S1 Ilmu Keperawatan</a></li>
+            <li><a href="#" class="hover:text-light-on-primary">Profesi Ners</a></li>
+            <li><a href="#" class="hover:text-light-on-primary">D3 Kebidanan</a></li>
+            <li><a href="#" class="hover:text-light-on-primary">S1 Farmasi Klinik</a></li>
+          </ul>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <h3 class="font-title text-title-md text-light-on-primary">Tautan Portal</h3>
+          <ul class="flex flex-col gap-1.5 font-body text-body-md text-light-on-primary-container">
+            <li><a href="#" class="hover:text-light-on-primary">Berita &amp; Pengumuman</a></li>
+            <li><a href="#" class="hover:text-light-on-primary">Lahan Praktik Klinik</a></li>
+            <li><a href="#" class="hover:text-light-on-primary">Portal Admin</a></li>
+          </ul>
+        </div>
+        <div class="flex flex-col gap-2.5">
+          <h3 class="font-title text-title-md text-light-on-primary">Kontak Resmi</h3>
+          <ul class="flex flex-col gap-1.5 font-body text-body-md text-light-on-primary-container">
+            <li class="tabular-nums">Telp: (0511) 4220-819</li>
+            <li>Email: info@stikesbanuasehat.ac.id</li>
+            <li>Senin – Jumat, 08.00 – 16.00 WITA</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-light-primary-container">
+        <div class="max-w-7xl mx-auto px-8 py-5 flex flex-wrap items-center justify-between gap-4 font-label text-label-md text-light-on-primary-container">
+          <span>© 2026 STIKes Banua Sehat. Seluruh hak cipta dilindungi.</span>
+          <span>Terakreditasi Institusi Baik Sekali — BAN-PT</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>
