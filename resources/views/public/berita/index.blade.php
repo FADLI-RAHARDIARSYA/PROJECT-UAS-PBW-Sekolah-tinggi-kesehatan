@@ -56,27 +56,27 @@
                 </div>
             @else
                 @if ($featured)
-                    <a href="{{ route('berita.show', $featured['slug']) }}"
+                    <a href="{{ route('berita.show', $featured->slug) }}"
                        class="group grid grid-cols-1 lg:grid-cols-12 rounded-md overflow-hidden bg-light-surface-container-lowest border border-light-outline-variant hover:border-light-secondary transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary">
                         <div class="lg:col-span-6">
-                            <img src="{{ asset($featured['image']) }}"
-                                 alt="{{ $featured['image_alt'] }}"
+                            <img src="{{ $featured->image_url ?? asset('images/berita_seminar.jpg') }}"
+                                 alt="{{ $featured->title }}"
                                  class="w-full h-56 sm:h-72 lg:h-80 object-cover">
                         </div>
                         <div class="lg:col-span-6 p-5 md:p-8 flex flex-col justify-between gap-4">
                             <div class="flex flex-col gap-3">
                                 <div class="flex flex-wrap items-center gap-3">
                                     <span class="px-3 py-1 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">Berita Utama</span>
-                                    <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">{{ $featured['category'] }}</span>
-                                    <time datetime="{{ $featured['date'] }}" class="font-label text-label-md text-light-on-surface-variant tabular-nums">
-                                        {{ \App\Support\PublicData::formatDate($featured['date']) }}
+                                    <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-sm">{{ $featured->category ?? 'Berita' }}</span>
+                                    <time datetime="{{ $featured->published_at?->toDateString() }}" class="font-label text-label-md text-light-on-surface-variant tabular-nums">
+                                        {{ $featured->published_at ? \App\Support\PublicData::formatDate($featured->published_at->toDateString()) : '—' }}
                                     </time>
                                 </div>
                                 <h2 class="font-headline text-headline-md text-light-on-surface group-hover:text-light-primary text-balance">
-                                    {{ $featured['title'] }}
+                                    {{ $featured->title }}
                                 </h2>
                                 <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-                                    {{ $featured['excerpt'] }}
+                                    {{ $featured->summary }}
                                 </p>
                             </div>
                             <span class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary">

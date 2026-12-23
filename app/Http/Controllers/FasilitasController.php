@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\PublicData;
+use App\Models\Facility;
 
 class FasilitasController extends Controller
 {
     public function __invoke()
     {
         return view('public.fasilitas', [
-            'facilities' => PublicData::facilities(),
+            'facilities' => Facility::query()->orderBy('id')->get(),
         ]);
     }
 }

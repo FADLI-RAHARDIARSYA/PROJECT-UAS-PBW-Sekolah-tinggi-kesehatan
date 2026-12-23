@@ -10,3 +10,13 @@ Batasi percobaan login. Buat dashboard sederhana dan halaman daftar pengguna
 khusus admin. Buat feature test: editor mendapat 403 pada manajemen pengguna.
 Pastikan test memakai database terpisah, bukan portal_institusi.
 Tampilkan rencana dulu.
+
+Tahap 3. Buat CRUD admin untuk semua modul di docs/PRD.md sesuai design/,
+dengan Form Request, Policy, paginasi, slug unik, dan pencarian whereLike.
+Modul utama: lahan praktik (practice_sites) dengan pilihan prodi.
+Editor hanya boleh mengelola berita dan pengumuman.
+Unggah gambar lewat Storage dengan disk dari konfigurasi, maksimal 2 MB.
+Ganti data contoh di halaman publik dengan data database.
+Tambahkan feature test: admin menambah lahan praktik, validasi menolak data
+kosong, filter prodi benar, lahan nonaktif tidak tampil.
+Tampilkan rencana dulu.

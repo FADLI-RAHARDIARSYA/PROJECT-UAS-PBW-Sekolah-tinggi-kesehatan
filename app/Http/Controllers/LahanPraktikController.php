@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\PublicData;
+use App\Models\PracticeSite;
+use App\Models\StudyProgram;
 use Illuminate\Http\Request;
-use Illuminate\Pagination\LengthAwarePaginator;
 
 class LahanPraktikController extends Controller
 {
@@ -12,56 +12,32 @@ class LahanPraktikController extends Controller
     {
         $q = trim((string) $request->query('q', ''));
         $prodiSlug = trim((string) $request->query('prodi', ''));
-        $programs = PublicData::programs()->keyBy('slug');
+        $programs = StudyProgram::query()->orderBy('id')->get();
 
-        $sites = PublicData::practiceSites()
-            ->where('active', true)
-            ->sortBy('code')
-            ->values();
+        $sites = PracticeSite::query()
+            ->with('studyProgram')
+            ->where('is_active', true)
+            ->when($prodiSlug !== '', function ($query) use ($prodiSlug) {
+                $query->whereHas('studyProgram', fn ($program) => $program->where('slug', $prodiSlug));
+            })
+            ->when($q !== '', function ($query) use ($q) {
+                $like = "%{$q}%";
 
-        if ($prodiSlug !== '') {
-            $sites = $programs->has($prodiSlug)
-                ? $sites->filter(fn (array $site) => in_array($prodiSlug, $site['prodi'], true))->values()
-                : collect();
-        }
-
-        if ($q !== '') {
-            $needle = mb_strtolower($q);
-
-            $sites = $sites->filter(function (array $site) use ($needle, $programs) {
-                $prodiNames = collect($site['prodi'])
-                    ->map(fn (string $slug) => $programs->get($slug)['name'] ?? $slug)
-                    ->implode(' ');
-
-                $haystack = mb_strtolower(implode(' ', [
-                    $site['name'],
-                    $site['type'],
-                    $site['address'],
-                    $site['city'],
-                    $site['code'],
-                    $prodiNames,
-                ]));
-
-                return str_contains($haystack, $needle);
-            })->values();
-        }
-
-        $perPage = 6;
-        $page = max(1, (int) $request->query('page', 1));
-
-        $paginator = new LengthAwarePaginator(
-            $sites->forPage($page, $perPage)->values(),
-            $sites->count(),
-            $perPage,
-            $page,
-            [
-                'path' => $request->url(),
-                'query' => $request->query(),
-            ],
-        );
+                $query->where(function ($sub) use ($like) {
+                    $sub->whereLike('name', $like)
+                        ->orWhereLike('type', $like)
+                        ->orWhereLike('address', $like)
+                        ->orWhereLike('city', $like)
+                        ->orWhereLike('contact', $like)
+                        ->orWhereHas('studyProgram', fn ($program) => $program->whereLike('name', $like));
+                });
+            })
+            ->orderBy('id')
+            ->paginate(6)
+            ->withQueryString();
 
         return view('public.lahan-praktik.index', [
-            'sites' => $paginator,
+            'sites' => $sites,
             'programs' => $programs,
             'q' => $q,
             'prodiSlug' => $prodiSlug,
@@ -70,20 +46,14 @@ class LahanPraktikController extends Controller
 
     public function show(string $slug)
     {
-        $site = PublicData::practiceSites()
-            ->first(fn (array $item) => $item['slug'] === $slug && $item['active']);
-
-        abort_if(! $site, 404);
-
-        $programs = PublicData::programs()->keyBy('slug');
-        $sitePrograms = collect($site['prodi'])
-            ->map(fn (string $programSlug) => $programs->get($programSlug))
-            ->filter()
-            ->values();
+        $site = PracticeSite::query()
+            ->with('studyProgram')
+            ->where('slug', $slug)
+            ->where('is_active', true)
+            ->firstOrFail();
 
         return view('public.lahan-praktik.show', [
             'site' => $site,
-            'sitePrograms' => $sitePrograms,
         ]);
     }
 }

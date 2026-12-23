@@ -36,7 +36,7 @@
              aria-hidden="true"></div>
 
         <aside id="sidebar-admin"
-               class="fixed inset-y-0 left-0 z-40 w-64 shrink-0 min-h-screen bg-light-primary text-light-on-primary flex flex-col justify-between transform transition-transform duration-200 lg:static lg:translate-x-0"
+               class="fixed inset-y-0 left-0 z-40 w-64 shrink-0 min-h-screen bg-light-primary text-light-on-primary flex flex-col justify-between overflow-y-auto transform transition-transform duration-200 lg:static lg:translate-x-0"
                x-bind:class="sidebarOpen ? 'translate-x-0' : '-translate-x-full'"
                aria-label="Navigasi admin">
             <div class="flex flex-col gap-6 p-6">
@@ -50,24 +50,38 @@
                     </div>
                 </a>
 
-                <nav aria-label="Menu Admin" class="flex flex-col gap-1.5">
-                    <a href="{{ route('admin.dashboard') }}"
-                       @if (request()->routeIs('admin.dashboard')) aria-current="page" @endif
-                       x-on:click="sidebarOpen = false"
-                       class="flex items-center gap-3 px-3.5 py-2.5 rounded border-l-4 font-label text-label-lg transition-colors duration-state-change {{ request()->routeIs('admin.dashboard') ? 'bg-light-primary-container text-light-on-primary border-accent' : 'text-light-on-primary-container border-transparent hover:bg-light-primary-container hover:text-light-on-primary' }}">
-                        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dashboard</span>
-                        <span>Dashboard</span>
-                    </a>
+                @php
+                    $adminNav = [
+                        ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'pattern' => 'admin.dashboard', 'icon' => 'dashboard', 'active' => request()->routeIs('admin.dashboard')],
+                        ['label' => 'Berita & Pengumuman', 'route' => 'admin.posts.index', 'pattern' => 'admin.posts.*', 'icon' => 'newspaper', 'active' => request()->routeIs('admin.posts.*')],
+                    ];
 
-                    @can('viewAny', \App\Models\User::class)
-                        <a href="{{ route('admin.users.index') }}"
-                           @if (request()->routeIs('admin.users.*')) aria-current="page" @endif
+                    if ($isAdmin) {
+                        $adminNav = array_merge($adminNav, [
+                            ['label' => 'Lahan Praktik', 'route' => 'admin.practice-sites.index', 'pattern' => 'admin.practice-sites.*', 'icon' => 'local_hospital', 'active' => request()->routeIs('admin.practice-sites.*')],
+                            ['label' => 'Program Studi', 'route' => 'admin.study-programs.index', 'pattern' => 'admin.study-programs.*', 'icon' => 'school', 'active' => request()->routeIs('admin.study-programs.*')],
+                            ['label' => 'Fasilitas', 'route' => 'admin.facilities.index', 'pattern' => 'admin.facilities.*', 'icon' => 'biotech', 'active' => request()->routeIs('admin.facilities.*')],
+                            ['label' => 'Hero Slide', 'route' => 'admin.hero-slides.index', 'pattern' => 'admin.hero-slides.*', 'icon' => 'view_carousel', 'active' => request()->routeIs('admin.hero-slides.*')],
+                            ['label' => 'Sambutan Pimpinan', 'route' => 'admin.pages.edit', 'params' => ['page' => 'sambutan-pimpinan'], 'pattern' => 'admin.pages.*', 'icon' => 'record_voice_over', 'active' => request()->routeIs('admin.pages.*') && request()->route('page')?->slug === \App\Models\Page::SLUG_SAMBUTAN],
+                            ['label' => 'Visi & Misi', 'route' => 'admin.pages.edit', 'params' => ['page' => 'visi-misi'], 'pattern' => 'admin.pages.*', 'icon' => 'flag', 'active' => request()->routeIs('admin.pages.*') && request()->route('page')?->slug === \App\Models\Page::SLUG_VISI_MISI],
+                            ['label' => 'Manajemen Pengguna', 'route' => 'admin.users.index', 'pattern' => 'admin.users.*', 'icon' => 'group', 'active' => request()->routeIs('admin.users.*')],
+                        ]);
+                    }
+                @endphp
+
+                <nav aria-label="Menu Admin" class="flex flex-col gap-1.5">
+                    @foreach ($adminNav as $item)
+                        @php
+                            $url = isset($item['params']) ? route($item['route'], $item['params']) : route($item['route']);
+                        @endphp
+                        <a href="{{ $url }}"
+                           @if ($item['active']) aria-current="page" @endif
                            x-on:click="sidebarOpen = false"
-                           class="flex items-center gap-3 px-3.5 py-2.5 rounded border-l-4 font-label text-label-lg transition-colors duration-state-change {{ request()->routeIs('admin.users.*') ? 'bg-light-primary-container text-light-on-primary border-accent' : 'text-light-on-primary-container border-transparent hover:bg-light-primary-container hover:text-light-on-primary' }}">
-                            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">group</span>
-                            <span>Manajemen Pengguna</span>
+                           class="flex items-center gap-3 px-3.5 py-2.5 rounded border-l-4 font-label text-label-lg transition-colors duration-state-change {{ $item['active'] ? 'bg-light-primary-container text-light-on-primary border-accent' : 'text-light-on-primary-container border-transparent hover:bg-light-primary-container hover:text-light-on-primary' }}">
+                            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">{{ $item['icon'] }}</span>
+                            <span>{{ $item['label'] }}</span>
                         </a>
-                    @endcan
+                    @endforeach
                 </nav>
             </div>
 

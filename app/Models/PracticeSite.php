@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\Media;
 use Database\Factories\PracticeSiteFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -37,5 +38,20 @@ class PracticeSite extends Model
     public function studyProgram(): BelongsTo
     {
         return $this->belongsTo(StudyProgram::class);
+    }
+
+    public function getImageUrlAttribute(): ?string
+    {
+        return Media::url($this->image);
+    }
+
+    public function getCodeAttribute(): string
+    {
+        return 'LPK-'.str_pad((string) $this->id, 2, '0', STR_PAD_LEFT);
+    }
+
+    public function getSummaryAttribute(): string
+    {
+        return \Illuminate\Support\Str::limit((string) $this->description, 160);
     }
 }

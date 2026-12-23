@@ -41,10 +41,10 @@
                     Semua Program Studi
                 </a>
                 @foreach ($programs as $program)
-                    <a href="{{ route('lahan-praktik.index', array_filter(['q' => $q, 'prodi' => $program['slug']])) }}"
-                       @if ($prodiSlug === $program['slug']) aria-current="page" @endif
-                       class="px-4 py-2 rounded-full font-label text-label-md transition-colors duration-state-change {{ $prodiSlug === $program['slug'] ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary' }}">
-                        {{ $program['name'] }}
+                    <a href="{{ route('lahan-praktik.index', array_filter(['q' => $q, 'prodi' => $program->slug])) }}"
+                       @if ($prodiSlug === $program->slug) aria-current="page" @endif
+                       class="px-4 py-2 rounded-full font-label text-label-md transition-colors duration-state-change {{ $prodiSlug === $program->slug ? 'bg-light-primary text-light-on-primary' : 'bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant hover:border-light-primary' }}">
+                        {{ $program->name }}
                     </a>
                 @endforeach
             </div>
@@ -75,7 +75,7 @@
             @else
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 items-stretch">
                     @foreach ($sites as $site)
-                        <x-practice-site-card :site="$site" :programs="$programs" />
+                        <x-practice-site-card :site="$site" />
                     @endforeach
                 </div>
 

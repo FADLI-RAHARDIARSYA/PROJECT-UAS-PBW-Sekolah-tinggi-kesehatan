@@ -10,15 +10,15 @@
             <div class="lg:col-span-6 flex flex-col gap-5 md:gap-6">
                 <span class="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-light-primary-container text-light-on-primary font-label">
                     <span class="w-2 h-2 rounded-full bg-accent"></span>
-                    <span class="text-label-sm md:text-label-md">{{ $hero['badge'] }}</span>
+                    <span class="text-label-sm md:text-label-md">{{ $hero->badge }}</span>
                 </span>
 
                 <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-primary text-balance">
-                    {{ $hero['title'] }}
+                    {{ $hero->title }}
                 </h1>
 
                 <p class="font-body text-body-md md:text-body-lg text-light-on-primary-container text-pretty max-w-prose">
-                    {{ $hero['description'] }}
+                    {{ $hero->description }}
                 </p>
 
                 <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 pt-2">
@@ -36,8 +36,8 @@
 
             <div class="lg:col-span-6">
                 <div class="rounded-lg overflow-hidden border border-light-primary-container shadow-sm">
-                    <img src="{{ asset($hero['image']) }}"
-                         alt="{{ $hero['image_alt'] }}"
+                    <img src="{{ $hero->image_url ?? asset('images/hero_kampus_crop.jpg') }}"
+                         alt="{{ $hero->title }}"
                          class="w-full h-52 sm:h-72 lg:h-80 object-cover">
                 </div>
             </div>
@@ -61,7 +61,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div class="lg:col-span-4">
                 <div class="rounded-md overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest">
-                    <img src="{{ asset($welcome['image']) }}"
+                    <img src="{{ $welcome['image'] ?? asset('images/pimpinan_ketua.jpg') }}"
                          alt="{{ $welcome['image_alt'] }}"
                          class="w-full h-80 md:h-96 object-cover object-top">
                 </div>
@@ -75,12 +75,11 @@
                     </h2>
                 </div>
 
-                <p class="font-body text-body-md md:text-body-lg text-light-on-surface-variant text-pretty">
-                    {{ $welcome['paragraphs'][0] }}
-                </p>
-                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
-                    {{ $welcome['paragraphs'][1] }}
-                </p>
+                @foreach ($welcome['paragraphs'] as $paragraph)
+                    <p class="font-body text-body-md md:text-body-lg text-light-on-surface-variant text-pretty">
+                        {{ $paragraph }}
+                    </p>
+                @endforeach
 
                 <div class="pt-4 border-t border-light-outline-variant flex flex-col gap-0.5">
                     <span class="font-title text-title-md text-light-on-surface">{{ $welcome['name'] }}</span>
@@ -165,11 +164,11 @@
                 <div class="flex flex-col divide-y divide-light-outline-variant rounded-md bg-light-surface-container-lowest border border-light-outline-variant">
                     @foreach ($announcements as $announcement)
                         <article class="p-5 flex flex-col gap-1.5">
-                            <time datetime="{{ $announcement['date'] }}" class="font-label text-label-md text-light-secondary tabular-nums">
-                                {{ \App\Support\PublicData::formatDate($announcement['date']) }}
+                            <time datetime="{{ $announcement->published_at?->toDateString() }}" class="font-label text-label-md text-light-secondary tabular-nums">
+                                {{ $announcement->published_at ? \App\Support\PublicData::formatDate($announcement->published_at->toDateString()) : '—' }}
                             </time>
-                            <h3 class="font-title text-title-md text-light-on-surface">{{ $announcement['title'] }}</h3>
-                            <p class="font-body text-body-md text-light-on-surface-variant">{{ $announcement['excerpt'] }}</p>
+                            <h3 class="font-title text-title-md text-light-on-surface">{{ $announcement->title }}</h3>
+                            <p class="font-body text-body-md text-light-on-surface-variant">{{ $announcement->summary }}</p>
                         </article>
                     @endforeach
                 </div>
@@ -189,13 +188,13 @@
                     <article class="p-5 md:p-6 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex flex-col justify-between gap-4 h-full">
                         <div class="flex flex-col gap-3">
                             <div class="w-11 h-11 rounded bg-light-surface-variant text-light-primary flex items-center justify-center">
-                                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">{{ $program['icon'] }}</span>
+                                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">{{ $program->icon }}</span>
                             </div>
-                            <span class="self-start px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">{{ $program['accreditation'] }}</span>
-                            <h3 class="font-title text-title-lg text-light-on-surface">{{ $program['name'] }}</h3>
-                            <p class="font-body text-body-md text-light-on-surface-variant">{{ $program['description'] }}</p>
+                            <span class="self-start px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">{{ $program->accreditation }}</span>
+                            <h3 class="font-title text-title-lg text-light-on-surface">{{ $program->name }}</h3>
+                            <p class="font-body text-body-md text-light-on-surface-variant">{{ $program->description }}</p>
                         </div>
-                        <span class="font-mono text-mono-sm text-light-secondary">{{ $program['duration'] }} · {{ $program['degree'] }}</span>
+                        <span class="font-mono text-mono-sm text-light-secondary">{{ $program->duration }} · {{ $program->degree }}</span>
                     </article>
                 @endforeach
             </div>
@@ -217,7 +216,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6 items-stretch">
                 @foreach ($practiceSites as $site)
-                    <x-practice-site-card :site="$site" :programs="$programs->keyBy('slug')" />
+                    <x-practice-site-card :site="$site" />
                 @endforeach
             </div>
         </div>
@@ -234,10 +233,10 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     @foreach ($facilities as $facility)
                         <div class="p-4 rounded-md bg-light-surface-container-lowest border border-light-outline-variant flex items-start gap-3">
-                            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">{{ $facility['icon'] }}</span>
+                            <span class="material-symbols-outlined text-title-lg text-light-primary" aria-hidden="true">{{ $facility->icon }}</span>
                             <div class="flex flex-col gap-1">
-                                <span class="font-title text-title-md text-light-on-surface">{{ $facility['name'] }}</span>
-                                <span class="font-body text-body-md text-light-on-surface-variant">{{ $facility['short_description'] }}</span>
+                                <span class="font-title text-title-md text-light-on-surface">{{ $facility->name }}</span>
+                                <span class="font-body text-body-md text-light-on-surface-variant">{{ $facility->short_description }}</span>
                             </div>
                         </div>
                     @endforeach

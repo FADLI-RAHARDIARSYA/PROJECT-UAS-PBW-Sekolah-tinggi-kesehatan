@@ -2,54 +2,39 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\PublicData;
+use App\Models\Post;
 use Illuminate\Http\Request;
-use Illuminate\Pagination\LengthAwarePaginator;
 
 class BeritaController extends Controller
 {
     public function index(Request $request)
     {
         $q = trim((string) $request->query('q', ''));
-        $posts = PublicData::news()->sortByDesc('date')->values();
 
-        if ($q !== '') {
-            $needle = mb_strtolower($q);
+        $posts = Post::query()
+            ->where('type', Post::TYPE_BERITA)
+            ->when($q !== '', function ($query) use ($q) {
+                $like = "%{$q}%";
 
-            $posts = $posts->filter(function (array $post) use ($needle) {
-                $haystack = mb_strtolower(implode(' ', [
-                    $post['title'],
-                    $post['category'],
-                    $post['excerpt'],
-                    $post['author'],
-                    implode(' ', $post['body']),
-                ]));
+                $query->where(function ($sub) use ($like) {
+                    $sub->whereLike('title', $like)
+                        ->orWhereLike('category', $like)
+                        ->orWhereLike('excerpt', $like)
+                        ->orWhereLike('body', $like);
+                });
+            })
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->paginate(6)
+            ->withQueryString();
 
-                return str_contains($haystack, $needle);
-            })->values();
-        }
-
-        $perPage = 6;
-        $page = max(1, (int) $request->query('page', 1));
-
-        $paginator = new LengthAwarePaginator(
-            $posts->forPage($page, $perPage)->values(),
-            $posts->count(),
-            $perPage,
-            $page,
-            [
-                'path' => $request->url(),
-                'query' => $request->query(),
-            ],
-        );
-
-        $featured = $page === 1 ? $paginator->first() : null;
+        $featured = $posts->currentPage() === 1 ? $posts->first() : null;
         $gridPosts = $featured
-            ? $paginator->getCollection()->slice(1)->values()
-            : $paginator->getCollection();
+            ? $posts->getCollection()->slice(1)->values()
+            : $posts->getCollection();
 
         return view('public.berita.index', [
-            'posts' => $paginator,
+            'posts' => $posts,
             'featured' => $featured,
             'gridPosts' => $gridPosts,
             'q' => $q,
@@ -58,13 +43,18 @@ class BeritaController extends Controller
 
     public function show(string $slug)
     {
-        $post = PublicData::news()->firstWhere('slug', $slug);
+        $post = Post::query()
+            ->where('type', Post::TYPE_BERITA)
+            ->where('slug', $slug)
+            ->firstOrFail();
 
-        abort_if(! $post, 404);
-
-        $related = PublicData::news()
-            ->filter(fn (array $item) => $item['slug'] !== $post['slug'])
-            ->sortByDesc(fn (array $item) => ($item['category'] === $post['category'] ? '1' : '0').$item['date'])
+        $related = Post::query()
+            ->where('type', Post::TYPE_BERITA)
+            ->whereKeyNot($post->getKey())
+            ->orderByDesc('published_at')
+            ->orderByDesc('id')
+            ->get()
+            ->sortByDesc(fn (Post $item) => ($item->category === $post->category ? '1' : '0').$item->published_at?->timestamp)
             ->take(3)
             ->values();
 

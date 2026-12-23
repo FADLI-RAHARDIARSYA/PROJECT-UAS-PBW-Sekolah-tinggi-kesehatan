@@ -1,7 +1,7 @@
 @extends('layouts.public')
 
-@section('title', $site['name'].' — Lahan Praktik STIKes Banua Sehat')
-@section('meta_description', $site['description'])
+@section('title', $site->name.' — Lahan Praktik STIKes Banua Sehat')
+@section('meta_description', $site->summary)
 
 @section('content')
     <div class="py-10 md:py-12">
@@ -11,7 +11,7 @@
                 <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
                 <a href="{{ route('lahan-praktik.index') }}" class="hover:text-light-primary transition-colors duration-state-change">Lahan Praktik Klinik</a>
                 <span class="material-symbols-outlined text-label-lg" aria-hidden="true">chevron_right</span>
-                <span class="text-light-primary">{{ $site['name'] }}</span>
+                <span class="text-light-primary">{{ $site->name }}</span>
             </nav>
 
             <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 md:gap-8 items-start">
@@ -20,22 +20,22 @@
                         <div class="flex flex-col gap-2">
                             <div class="flex flex-wrap items-center gap-3">
                                 <span class="px-3 py-1 rounded-full bg-success text-on-success font-label text-label-sm">Kemitraan Aktif</span>
-                                <span class="font-mono text-mono-sm text-light-on-surface-variant">Kode: {{ $site['code'] }}</span>
+                                <span class="font-mono text-mono-sm text-light-on-surface-variant">Kode: {{ $site->code }}</span>
                             </div>
-                            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">{{ $site['name'] }}</h1>
+                            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">{{ $site->name }}</h1>
                             <p class="font-body text-body-md text-light-on-surface-variant">
-                                {{ $site['type'] }} · {{ $site['address'] }}, {{ $site['city'] }}, Kalimantan Selatan
+                                {{ $site->type }} · {{ $site->address }}, {{ $site->city }}, Kalimantan Selatan
                             </p>
                         </div>
 
-                        <img src="{{ asset($site['image']) }}"
-                             alt="{{ $site['name'] }}"
+                        <img src="{{ $site->image_url ?? asset('images/lahan_rsud.jpg') }}"
+                             alt="{{ $site->name }}"
                              class="w-full h-56 sm:h-72 object-cover rounded border border-light-outline-variant">
 
                         <div class="flex flex-col gap-3">
                             <h2 class="font-headline text-headline-sm text-light-on-surface">Profil Lahan Praktik</h2>
                             <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-prose">
-                                {{ $site['description'] }}
+                                {{ $site->description }}
                             </p>
                         </div>
                     </div>
@@ -54,30 +54,30 @@
                             </div>
                             <div class="pt-3 flex flex-col gap-1">
                                 <dt class="font-label text-label-md text-light-on-surface-variant">Jenis</dt>
-                                <dd class="font-body text-body-md text-light-on-surface">{{ $site['type'] }}</dd>
+                                <dd class="font-body text-body-md text-light-on-surface">{{ $site->type }}</dd>
                             </div>
                             <div class="pt-3 flex flex-col gap-1">
                                 <dt class="font-label text-label-md text-light-on-surface-variant">Alamat</dt>
-                                <dd class="font-body text-body-md text-light-on-surface">{{ $site['address'] }}</dd>
+                                <dd class="font-body text-body-md text-light-on-surface">{{ $site->address }}</dd>
                             </div>
                             <div class="pt-3 flex flex-col gap-1">
                                 <dt class="font-label text-label-md text-light-on-surface-variant">Kota</dt>
-                                <dd class="font-body text-body-md text-light-on-surface">{{ $site['city'] }}</dd>
+                                <dd class="font-body text-body-md text-light-on-surface">{{ $site->city }}</dd>
                             </div>
                             <div class="pt-3 flex flex-col gap-1">
                                 <dt class="font-label text-label-md text-light-on-surface-variant">Kontak</dt>
-                                <dd class="font-body text-body-md text-light-on-surface tabular-nums">{{ $site['contact'] }}</dd>
+                                <dd class="font-body text-body-md text-light-on-surface tabular-nums">{{ $site->contact }}</dd>
                             </div>
                             <div class="pt-3 flex flex-col gap-1">
                                 <dt class="font-label text-label-md text-light-on-surface-variant">Kapasitas</dt>
-                                <dd class="font-headline text-headline-md text-light-primary tabular-nums">{{ $site['capacity'] }} Mahasiswa</dd>
+                                <dd class="font-headline text-headline-md text-light-primary tabular-nums">{{ $site->capacity }} Mahasiswa</dd>
                             </div>
                             <div class="pt-3 flex flex-col gap-1">
                                 <dt class="font-label text-label-md text-light-on-surface-variant">Program Studi Terkait</dt>
                                 <dd class="flex flex-wrap gap-1.5 pt-1">
-                                    @foreach ($sitePrograms as $program)
-                                        <span class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">{{ $program['name'] }}</span>
-                                    @endforeach
+                                    @if ($site->studyProgram)
+                                        <span class="px-2.5 py-0.5 rounded-full bg-light-surface-variant text-light-primary font-label text-label-sm">{{ $site->studyProgram->name }}</span>
+                                    @endif
                                 </dd>
                             </div>
                         </dl>

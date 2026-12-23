@@ -2,14 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Support\PublicData;
+use App\Models\StudyProgram;
 
 class ProgramStudiController extends Controller
 {
     public function __invoke()
     {
         return view('public.program-studi', [
-            'programs' => PublicData::programs(),
+            'programs' => StudyProgram::query()->orderBy('id')->get(),
         ]);
     }
 }

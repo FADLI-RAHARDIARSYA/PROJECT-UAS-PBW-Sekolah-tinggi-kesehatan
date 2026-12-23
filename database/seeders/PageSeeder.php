@@ -13,13 +13,21 @@ class PageSeeder extends Seeder
             [
                 'slug' => 'visi-misi',
                 'title' => 'Visi dan Misi STIKes Banua Sehat',
-                'content' => "Visi:\nMenjadi Sekolah Tinggi Ilmu Kesehatan unggul yang menghasilkan tenaga kesehatan profesional, humanis, dan berdaya saing klinis di tingkat nasional pada tahun 2035.\n\nMisi:\n1. Menyelenggarakan pendidikan vokasi, sarjana, dan profesi kesehatan yang terintegrasi dengan standar kompetensi klinis nasional.\n2. Mengembangkan riset terapan dan inovasi pelayanan kesehatan berbasis bukti untuk menjawab kebutuhan fasilitas pelayanan kesehatan.\n3. Melaksanakan pengabdian masyarakat yang berkesinambungan melalui kemitraan aktif dengan rumah sakit, puskesmas, dan pemerintah daerah.\n4. Membangun tata kelola institusi yang akuntabel, modern, dan berorientasi pada mutu lulusan.",
+                'content' => Page::formatVisiMisiContent(
+                    'Menjadi Sekolah Tinggi Ilmu Kesehatan unggul yang menghasilkan tenaga kesehatan profesional, humanis, dan berdaya saing klinis di tingkat nasional pada tahun 2035.',
+                    'Terakreditasi Institusi Baik Sekali — BAN-PT',
+                    "Menyelenggarakan pendidikan vokasi, sarjana, dan profesi kesehatan yang terintegrasi dengan standar kompetensi klinis nasional.\nMengembangkan riset terapan dan inovasi pelayanan kesehatan berbasis bukti untuk menjawab kebutuhan fasilitas pelayanan kesehatan.\nMelaksanakan pengabdian masyarakat yang berkesinambungan melalui kemitraan aktif dengan rumah sakit, puskesmas, dan pemerintah daerah.\nMembangun tata kelola institusi yang akuntabel, modern, dan berorientasi pada mutu lulusan.",
+                ),
                 'image' => null,
             ],
             [
                 'slug' => 'sambutan-pimpinan',
                 'title' => 'Sambutan Pimpinan',
-                'content' => "Assalamu'alaikum warahmatullahi wabarakatuh. Selamat datang di portal resmi STIKes Banua Sehat. Sebagai perguruan tinggi kesehatan di Kalimantan Selatan, kami berkomitmen menyelaraskan kurikulum akademik dengan kebutuhan nyata di rumah sakit, puskesmas, dan komunitas.\n\nMelalui keterbukaan informasi lahan praktik klinik, bimbingan pembimbing klinik bersertifikat, dan riset terapan, kami memastikan setiap lulusan siap mengabdi dengan integritas tinggi.\n\nDr. Hj. Siti Aminah, S.Kep., Ns., M.Kes.\nKetua STIKes Banua Sehat",
+                'content' => Page::formatWelcomeContent(
+                    "Assalamu'alaikum warahmatullahi wabarakatuh. Selamat datang di portal resmi STIKes Banua Sehat. Sebagai perguruan tinggi kesehatan di Kalimantan Selatan, kami berkomitmen menyelaraskan kurikulum akademik dengan kebutuhan nyata di rumah sakit, puskesmas, dan komunitas.\n\nMelalui keterbukaan informasi lahan praktik klinik, bimbingan pembimbing klinik bersertifikat, dan riset terapan, kami memastikan setiap lulusan siap mengabdi dengan integritas tinggi.",
+                    'Dr. Hj. Siti Aminah, S.Kep., Ns., M.Kes.',
+                    'Ketua STIKes Banua Sehat',
+                ),
                 'image' => 'images/pimpinan_ketua.jpg',
             ],
         ];

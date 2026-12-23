@@ -1,5 +1,5 @@
 @php
-    $footerPrograms = \App\Support\PublicData::programs();
+    $footerPrograms = \App\Models\StudyProgram::query()->orderBy('id')->get();
 @endphp
 
 <footer class="bg-light-primary text-light-on-primary">
@@ -20,7 +20,7 @@
                 @foreach ($footerPrograms as $program)
                     <li>
                         <a href="{{ route('program-studi') }}" class="hover:text-light-on-primary transition-colors duration-state-change">
-                            {{ $program['name'] }}
+                            {{ $program->name }}
                         </a>
                     </li>
                 @endforeach
