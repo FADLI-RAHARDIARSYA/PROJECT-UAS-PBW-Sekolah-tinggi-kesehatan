@@ -33,7 +33,7 @@
         </nav>
 
         <div class="hidden lg:flex items-center gap-3 shrink-0">
-            <a href="#"
+            <a href="{{ auth()->check() ? route('admin.dashboard') : route('login') }}"
                class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label hover:bg-light-surface-container-low transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary">
                 <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
                 <span class="font-label text-label-lg">Portal Admin</span>
@@ -63,7 +63,7 @@
                 {{ $link['label'] }}
             </a>
         @endforeach
-        <a href="#"
+        <a href="{{ auth()->check() ? route('admin.dashboard') : route('login') }}"
            class="mt-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant font-label text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-md" aria-hidden="true">admin_panel_settings</span>
             <span>Portal Admin</span>
